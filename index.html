@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Portfolio</title>
+  <!-- Without JavaScript the sections stay a normal scrolling page. -->
+  <script>document.documentElement.classList.add('js');</script>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <canvas id="life" aria-hidden="true"></canvas>
+
+  <nav aria-label="Sections">
+    <a href="#about">About</a>
+    <a href="#projects">Projects</a>
+    <a href="#skills">Skills</a>
+    <a href="#contact">Contact</a>
+  </nav>
+
+  <!-- TODO: every text in [brackets] is a placeholder. -->
+  <main>
+    <section id="about" tabindex="-1" aria-labelledby="about-title">
+      <div class="panel">
+        <h1 id="about-title">[Your name]</h1>
+        <p class="lead">[What you do, in one sentence.]</p>
+        <p>[Two or three sentences about you: your background, what you enjoy building, and what you are looking for now.]</p>
+      </div>
+    </section>
+
+    <section id="projects" tabindex="-1" aria-labelledby="projects-title">
+      <div class="panel">
+        <h2 id="projects-title">Projects</h2>
+        <ul class="projects">
+          <li>
+            <h3><a href="https://example.com">[Project one]</a></h3>
+            <p>[What it does and which problem it solves.]</p>
+            <p class="tech">[Technologies used]</p>
+          </li>
+          <li>
+            <h3><a href="https://example.com">[Project two]</a></h3>
+            <p>[What it does and which problem it solves.]</p>
+            <p class="tech">[Technologies used]</p>
+          </li>
+          <li>
+            <h3><a href="https://example.com">[Project three]</a></h3>
+            <p>[What it does and which problem it solves.]</p>
+            <p class="tech">[Technologies used]</p>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <section id="skills" tabindex="-1" aria-labelledby="skills-title">
+      <div class="panel">
+        <h2 id="skills-title">Skills</h2>
+        <dl>
+          <dt>Languages</dt>
+          <dd>[Language, language, language]</dd>
+          <dt>Frameworks</dt>
+          <dd>[Framework, framework]</dd>
+          <dt>Tools</dt>
+          <dd>[Tool, tool, tool]</dd>
+        </dl>
+      </div>
+    </section>
+
+    <section id="contact" tabindex="-1" aria-labelledby="contact-title">
+      <div class="panel">
+        <h2 id="contact-title">Contact</h2>
+        <p>[One line on how you would like people to reach you.]</p>
+        <ul class="links">
+          <li><a href="mailto:you@example.com">[you@example.com]</a></li>
+          <li><a href="https://example.com">[GitHub]</a></li>
+          <li><a href="https://example.com">[LinkedIn]</a></li>
+        </ul>
+      </div>
+    </section>
+  </main>
+
+  <script src="js/life.js"></script>
+  <script src="js/background.js"></script>
+  <script src="js/sections.js"></script>
+</body>
+</html>

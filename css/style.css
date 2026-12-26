@@ -1,0 +1,322 @@
+@font-face {
+  font-family: 'Pixelify Sans';
+  src: url('../fonts/pixelify-sans.woff2') format('woff2');
+  font-weight: 400 700;
+  font-display: swap;
+}
+
+:root {
+  color-scheme: dark;
+  --bg: #1a100c;
+  --cell: #c8693a;
+  --cell-dying: #4d2818;
+  --panel: rgb(38 24 17 / 92%);
+  --border: #6b3a24;
+  --text: #f3e4d2;
+  --text-soft: #c9ad95;
+  --accent: #f0935a;
+  --glitch-a: #ff4a3d;
+  --glitch-b: #ffc24a;
+  --jump: 100ms; /* whole section change; keep it in ms, sections.js reads it */
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background: var(--bg);
+  color: var(--text);
+  font: 1.0625rem/1.6 system-ui, sans-serif;
+}
+
+#life {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  height: 100lvh; /* stays put when a phone's address bar hides */
+  pointer-events: none;
+}
+
+/* Sections */
+
+section {
+  position: relative;
+  display: grid;
+  place-items: center;
+  min-height: 100vh;
+  padding: 2rem 9rem;
+  outline: none;
+}
+
+/* With JavaScript, sections are stacked and sections.js shows one at a time. */
+.js body {
+  overflow: hidden;
+  overscroll-behavior: none;
+}
+
+.js section {
+  position: fixed;
+  inset: 0;
+  min-height: 0;
+  visibility: hidden;
+}
+
+.js section.active,
+.js section.leaving {
+  visibility: visible;
+}
+
+.panel {
+  grid-area: 1 / 1; /* ghosts lie exactly on top of the real panel */
+  width: 100%;
+  max-width: 44rem;
+  max-height: 100%;
+  overflow-y: auto;
+  padding: clamp(1.5rem, 4vw, 3rem);
+  background: var(--panel);
+  border: 1px solid var(--border);
+}
+
+/* Glitch: the old section breaks up during the first half of the jump, the new
+   one plays the same animation backwards during the second half. The ghosts are
+   colored copies of the panel that sections.js adds while jumping. */
+
+.leaving .panel,
+.entering .panel {
+  overflow: hidden;
+  animation: glitch-panel calc(var(--jump) / 2) step-end both;
+}
+
+.leaving .ghost-a,
+.entering .ghost-a {
+  animation-name: glitch-a;
+}
+
+.leaving .ghost-b,
+.entering .ghost-b {
+  animation-name: glitch-b;
+}
+
+.entering .panel {
+  animation-direction: reverse;
+  animation-delay: calc(var(--jump) / 2);
+}
+
+.ghost {
+  pointer-events: none;
+  background: none;
+  mix-blend-mode: screen;
+}
+
+.ghost-a,
+.ghost.ghost-a * {
+  color: var(--glitch-a);
+  border-color: var(--glitch-a);
+}
+
+.ghost-b,
+.ghost.ghost-b * {
+  color: var(--glitch-b);
+  border-color: var(--glitch-b);
+}
+
+@keyframes glitch-panel {
+  0% { clip-path: inset(0); transform: none; }
+  15% { clip-path: inset(0 0 30% 0); transform: translateX(-14px); }
+  30% { clip-path: inset(22% 0 0 0); transform: translateX(22px) skewX(-4deg); }
+  45% { clip-path: inset(8% 0 48% 0); transform: translateX(-36px); }
+  60% { clip-path: inset(50% 0 14% 0); transform: translateX(48px) skewX(8deg); }
+  75% { clip-path: inset(36% 0 52% 0); transform: translateX(-70px) scaleX(1.1); }
+  90% { clip-path: inset(70% 0 24% 0); transform: translateX(90px) scaleX(1.25); }
+  100% { clip-path: inset(50% 0); transform: none; }
+}
+
+@keyframes glitch-a {
+  0% { clip-path: inset(0); transform: translateX(-5px); }
+  15% { clip-path: inset(62% 0 8% 0); transform: translateX(34px); }
+  30% { clip-path: inset(0 0 74% 0); transform: translateX(-46px); }
+  45% { clip-path: inset(50% 0 22% 0); transform: translateX(60px); }
+  60% { clip-path: inset(12% 0 60% 0); transform: translateX(-72px); }
+  75% { clip-path: inset(74% 0 10% 0); transform: translateX(84px); }
+  90% { clip-path: inset(28% 0 64% 0); transform: translateX(-110px); }
+  100% { clip-path: inset(50% 0); transform: none; }
+}
+
+@keyframes glitch-b {
+  0% { clip-path: inset(0); transform: translateX(5px); }
+  15% { clip-path: inset(20% 0 56% 0); transform: translateX(-28px); }
+  30% { clip-path: inset(66% 0 12% 0); transform: translateX(40px); }
+  45% { clip-path: inset(0 0 86% 0); transform: translateX(-64px); }
+  60% { clip-path: inset(78% 0 0 0); transform: translateX(56px); }
+  75% { clip-path: inset(14% 0 74% 0); transform: translateX(-90px); }
+  90% { clip-path: inset(52% 0 40% 0); transform: translateX(120px); }
+  100% { clip-path: inset(50% 0); transform: none; }
+}
+
+/* Text */
+
+h1,
+h2,
+h3 {
+  margin: 0;
+  font-family: 'Pixelify Sans', system-ui, sans-serif;
+  font-weight: 500;
+  line-height: 1.1;
+  overflow-wrap: anywhere;
+}
+
+h1 {
+  font-size: clamp(2.5rem, 8vw, 4.5rem);
+}
+
+h2 {
+  margin-bottom: 1.5rem;
+  font-size: clamp(2rem, 5vw, 3rem);
+}
+
+h3 {
+  font-size: 1.375rem;
+}
+
+p {
+  margin: 0.5rem 0 0;
+}
+
+.lead {
+  margin: 1rem 0 1.5rem;
+  font-size: 1.375rem;
+  line-height: 1.4;
+}
+
+a {
+  color: var(--accent);
+  text-underline-offset: 0.2em;
+}
+
+a:hover {
+  color: var(--text);
+}
+
+a:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 4px;
+}
+
+ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.projects li + li {
+  margin-top: 1.5rem;
+  padding-top: 1.5rem;
+  border-top: 1px solid var(--border);
+}
+
+.tech,
+dt {
+  color: var(--text-soft);
+}
+
+dl {
+  display: grid;
+  grid-template-columns: max-content 1fr;
+  gap: 1rem 2.5rem;
+  margin: 0;
+}
+
+dd {
+  margin: 0;
+}
+
+.links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem 2rem;
+  margin-top: 1.5rem;
+}
+
+/* Section menu: each entry has a cell that lights up when active */
+
+nav {
+  position: fixed;
+  z-index: 1;
+  top: 50%;
+  right: 1.5rem;
+  display: grid;
+  transform: translateY(-50%);
+}
+
+nav a {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 0.75rem;
+  padding: 0.6rem 0;
+  color: var(--text-soft);
+  font-size: 0.9375rem;
+  text-decoration: none;
+}
+
+nav a::after {
+  content: '';
+  width: 10px;
+  height: 10px;
+  background: var(--cell-dying);
+  transition: background 100ms;
+}
+
+nav a[aria-current] {
+  color: var(--text);
+}
+
+nav a[aria-current]::after {
+  background: var(--accent);
+}
+
+@media (max-width: 60rem) {
+  section {
+    padding: 1.5rem 1rem 5rem;
+  }
+
+  nav {
+    top: auto;
+    right: 0;
+    bottom: 0;
+    left: 0;
+    grid-template-columns: repeat(4, 1fr);
+    background: var(--panel);
+    border-top: 1px solid var(--border);
+    transform: none;
+  }
+
+  nav a {
+    flex-direction: column-reverse;
+    justify-content: center;
+    gap: 0.35rem;
+    font-size: 0.875rem;
+  }
+}
+
+@media (max-width: 30rem) {
+  dl {
+    grid-template-columns: 1fr;
+    gap: 0;
+  }
+
+  dd + dt {
+    margin-top: 1rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  nav a::after {
+    transition: none;
+  }
+}
