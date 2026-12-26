@@ -18,6 +18,7 @@
   --glitch-a: #ff4a3d;
   --glitch-b: #ffc24a;
   --jump: 100ms; /* whole section change; keep it in ms, sections.js reads it */
+  --background-glitch: 400ms; /* same for the background; background.js reads it */
 }
 
 * {
