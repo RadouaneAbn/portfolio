@@ -112,31 +112,31 @@
     return copy;
   }
 
-  // Cut the screen into bands and push them sideways, each with a colored
-  // ghost. As progress goes from 0 to 1, more bands show the new pattern and
+  // Cut the screen into vertical strips and push them up or down, each with a colored
+  // ghost. As progress goes from 0 to 1, more strips show the new pattern and
   // they move less.
   function drawGlitch(progress) {
     const scale = canvas.width / width;
     const randomShift = (cells) => Math.round((Math.random() * 2 - 1) * cells) * cellSize;
     ctx.clearRect(0, 0, width, height);
 
-    for (let y = 0; y < height;) {
-      const bandHeight = Math.min(cellSize * (2 + Math.floor(Math.random() * 10)), height - y);
+    for (let x = 0; x < width;) {
+      const stripWidth = Math.min(cellSize * (2 + Math.floor(Math.random() * 10)), width - x);
       const picture = Math.random() < progress ? glitch.after : glitch.before;
       const shift = randomShift(24 * (1 - progress));
-      const drawBand = (x) => ctx.drawImage(
+      const drawStrip = (y) => ctx.drawImage(
         picture,
-        0, y * scale, canvas.width, bandHeight * scale,
-        x, y, width, bandHeight
+        x * scale, 0, stripWidth * scale, canvas.height,
+        x, y, stripWidth, height
       );
 
-      drawBand(shift + randomShift(6));
+      drawStrip(shift + randomShift(6));
       ctx.globalCompositeOperation = 'source-atop'; // color only the cells
       ctx.fillStyle = glitchColors[Math.floor(Math.random() * glitchColors.length)];
-      ctx.fillRect(0, y, width, bandHeight);
+      ctx.fillRect(x, 0, stripWidth, height);
       ctx.globalCompositeOperation = 'source-over';
-      drawBand(shift);
-      y += bandHeight;
+      drawStrip(shift);
+      x += stripWidth;
     }
   }
 
