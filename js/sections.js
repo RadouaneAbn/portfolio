@@ -51,7 +51,9 @@
     stopGlitch();
     show(index);
     to.querySelector('.panel').scrollTop = 0;
-    if (from === to || reducedMotion.matches) return;
+    if (from === to) return;
+    window.dispatchEvent(new Event('sectionchange')); // background.js listens
+    if (reducedMotion.matches) return;
 
     jumpEnds = performance.now() + jumpTime;
     addGhosts(from);

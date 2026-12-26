@@ -250,6 +250,9 @@ nav {
   top: 50%;
   right: 1.5rem;
   display: grid;
+  padding: 0.5rem 1rem;
+  background: var(--panel);
+  border: 1px solid var(--border);
   transform: translateY(-50%);
 }
 
@@ -291,8 +294,8 @@ nav a[aria-current]::after {
     bottom: 0;
     left: 0;
     grid-template-columns: repeat(4, 1fr);
-    background: var(--panel);
-    border-top: 1px solid var(--border);
+    padding: 0;
+    border-width: 1px 0 0;
     transform: none;
   }
 

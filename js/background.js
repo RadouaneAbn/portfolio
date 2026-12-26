@@ -9,7 +9,7 @@
   const dyingColor = styles.getPropertyValue('--cell-dying').trim();
   const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
 
-  let life;
+  let scene;
   let cellSize;
   let width = 0;
   let height = 0;
@@ -22,22 +22,25 @@
     width = newWidth;
     height = newHeight;
 
-    // Smaller cells on phones, so a whole gun still fits.
+    // Smaller cells on phones, so the patterns have room to grow.
     cellSize = Math.max(5, Math.min(10, Math.floor(width / 64)));
-    life = createScene(Math.ceil(width / cellSize), Math.ceil(height / cellSize));
-    // Run ahead so the page opens with full streams of gliders. A glider needs
-    // 4 generations to move one cell diagonally.
-    const warmUp = 4 * Math.min(life.cols, life.rows);
-    for (let i = 0; i < warmUp; i++) life.step();
 
     const scale = window.devicePixelRatio || 1;
     canvas.width = Math.round(width * scale);
     canvas.height = Math.round(height * scale);
     ctx.setTransform(scale, 0, 0, scale, 0, 0);
+    startScene();
+  }
+
+  // Each section has its own pattern, and it starts differently every time.
+  function startScene() {
+    const section = document.querySelector('main > section.active');
+    scene = new Scene(section.id, Math.ceil(width / cellSize), Math.ceil(height / cellSize));
     draw();
   }
 
   function draw() {
+    const { life } = scene;
     ctx.clearRect(0, 0, width, height);
     for (let y = PADDING; y < life.rows - PADDING; y++) {
       for (let x = PADDING; x < life.cols - PADDING; x++) {
@@ -54,7 +57,7 @@
   function frame(time) {
     if (!reducedMotion.matches && time - lastStep >= 1000 / GENERATIONS_PER_SECOND) {
       lastStep = time;
-      life.step();
+      scene.step();
       draw();
     }
     requestAnimationFrame(frame);
@@ -62,5 +65,6 @@
 
   setup();
   window.addEventListener('resize', setup);
+  window.addEventListener('sectionchange', startScene);
   requestAnimationFrame(frame);
 })();
