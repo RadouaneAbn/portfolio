@@ -8,7 +8,13 @@
 :root {
   color-scheme: dark;
   --bg: #1a100c;
-  --cell: #c8693a;
+  /* Cells cool down like embers as they get older */
+  --cell-newborn: #d9aa65;
+  --cell-young: #d5873f;
+  --cell-adult: #c76831;
+  --cell-old: #963f24;
+  --cell-ancient: #74301f;
+  --cell-glow: #f0601c;
   --cell-dying: #4d2818;
   --panel: rgb(38 24 17 / 92%);
   --border: #6b3a24;
@@ -28,7 +34,11 @@
 body {
   margin: 0;
   min-height: 100vh;
-  background: var(--bg);
+  background:
+    radial-gradient(ellipse 70% 60% at 12% 105%, rgb(190 74 30 / 30%), transparent),
+    radial-gradient(ellipse 60% 55% at 92% -5%, rgb(214 120 44 / 20%), transparent),
+    var(--bg);
+  background-attachment: fixed;
   color: var(--text);
   font: 1.0625rem/1.6 system-ui, sans-serif;
 }

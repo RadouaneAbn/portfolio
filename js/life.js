@@ -1,10 +1,16 @@
 // Conway's Game of Life (B3/S23) on a fixed grid. No drawing here.
+const MAX_AGE = 100;
+const TRAIL_LENGTH = 7; // generations a dead cell is remembered
+
 class Life {
   constructor(cols, rows) {
     this.cols = cols;
     this.rows = rows;
     this.cells = new Uint8Array(cols * rows);
     this.previous = new Uint8Array(cols * rows);
+    // Above 0: generations a cell has been alive. Below 0: generations since
+    // it died. 0: empty.
+    this.age = new Int8Array(cols * rows);
     this.activity = 0; // cells that differ from two generations ago
   }
 
@@ -23,7 +29,7 @@ class Life {
   }
 
   step() {
-    const { cols, rows, cells: now, previous: next } = this;
+    const { cols, rows, age, cells: now, previous: next } = this;
     let activity = 0;
     for (let y = 1; y < rows - 1; y++) {
       for (let x = 1; x < cols - 1; x++) {
@@ -36,6 +42,10 @@ class Life {
         // Before we overwrite it, next still holds two generations ago.
         if (alive !== next[i]) activity++;
         next[i] = alive;
+
+        if (alive) age[i] = age[i] > 0 ? Math.min(age[i] + 1, MAX_AGE) : 1;
+        else if (age[i] > 0) age[i] = -1;
+        else if (age[i] < 0) age[i] = age[i] > -TRAIL_LENGTH ? age[i] - 1 : 0;
       }
     }
     this.cells = next;
